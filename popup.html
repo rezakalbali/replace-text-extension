@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Replace Text</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Text replacements</h1>
+    <p class="hint">When the last word you type in any input, textarea, or editable content element matches one of the words below, a "Replace" button appears.</p>
+
+    <div class="add-form">
+      <div class="form-inputs">
+        <input type="text" id="from" placeholder="Word (e.g. #DIA)" autocomplete="off">
+        <span class="arrow">→</span>
+        <input type="text" id="to" placeholder="Replace with (e.g. #DAP)" autocomplete="off">
+      </div>
+      <div class="form-buttons">
+        <button type="button" id="add">Add</button>
+        <button type="button" id="cancel" class="cancel-btn" style="display: none;">Cancel</button>
+      </div>
+    </div>
+
+    <ul id="list"></ul>
+
+    <p class="empty" id="empty">No replacements defined yet. Add one above.</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

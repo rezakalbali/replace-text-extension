@@ -1,0 +1,31 @@
+.replace-text-floating-btn {
+  position: fixed;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.replace-text-floating-btn.replace-text-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.replace-text-floating-btn:hover {
+  background: #1557b0;
+}
+
+.replace-text-floating-btn:focus {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}

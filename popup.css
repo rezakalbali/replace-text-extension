@@ -1,0 +1,192 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 520px;
+  min-height: 200px;
+  margin: 0;
+  padding: 14px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  font-size: 14px;
+  color: #202124;
+  background: #f8f9fa;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: #5f6368;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.form-inputs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px 12px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.add-form input {
+  padding: 10px 12px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.add-form input#from {
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+
+.add-form input#to {
+  flex: 2 1 240px;
+  min-width: 200px;
+}
+
+.add-form input:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
+.arrow {
+  color: #5f6368;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.add-form button {
+  padding: 8px 14px;
+  background: #1a73e8;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.add-form button:hover {
+  background: #1557b0;
+}
+
+.add-form button.cancel-btn {
+  background: #5f6368;
+}
+
+.add-form button.cancel-btn:hover {
+  background: #3c4043;
+}
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid #e8eaed;
+  border-radius: 6px;
+  gap: 8px;
+}
+
+#list li .text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+}
+
+#list li .text .from {
+  font-weight: 500;
+  color: #1a73e8;
+}
+
+#list li .text .to {
+  color: #5f6368;
+}
+
+#list li .actions {
+  display: flex;
+  gap: 6px;
+}
+
+#list li button.edit {
+  padding: 4px 8px;
+  background: transparent;
+  color: #1a73e8;
+  border: 1px solid #b3d4fc;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#list li button.edit:hover {
+  background: #e8f0fe;
+}
+
+#list li button.remove {
+  padding: 4px 8px;
+  background: transparent;
+  color: #d93025;
+  border: 1px solid #fad2cf;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+#list li button.remove:hover {
+  background: #fce8e6;
+}
+
+.empty {
+  margin: 0;
+  padding: 12px;
+  text-align: center;
+  color: #80868b;
+  font-size: 13px;
+  display: none;
+}
+
+.empty.visible {
+  display: block;
+}
+
+#list:not(:empty) ~ .empty {
+  display: none;
+}
