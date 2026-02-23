@@ -35,7 +35,8 @@
     btn.type = 'button';
     btn.className = 'replace-text-floating-btn';
     btn.textContent = 'Replace';
-    btn.setAttribute('aria-label', 'Replace with defined value');
+    btn.setAttribute('aria-label', 'Replace with defined value (Ctrl+Enter)');
+    btn.setAttribute('title', 'Replace (Ctrl+Enter)');
     btn.addEventListener('click', applyReplacement);
     document.body.appendChild(btn);
     floatingBtn = btn;
@@ -151,6 +152,16 @@
     }
   }
 
+  function onKeyDown(e) {
+    if (!floatingBtn || !floatingBtn.classList.contains('replace-text-visible') || !currentMatch || !currentMatch.el) return;
+    if (document.activeElement !== currentMatch.el) return;
+    const isShortcut = (e.key === 'Enter' && (e.ctrlKey || e.metaKey));
+    if (!isShortcut) return;
+    e.preventDefault();
+    e.stopPropagation();
+    applyReplacement();
+  }
+
   function loadReplacements() {
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
       chrome.storage.local.get([STORAGE_KEY], (data) => {
@@ -169,6 +180,7 @@
 
     document.addEventListener('input', onInput, true);
     document.addEventListener('focusout', onFocusOut, true);
+    document.addEventListener('keydown', onKeyDown, true);
     window.addEventListener('scroll', onScrollOrResize, true);
     window.addEventListener('resize', onScrollOrResize);
   }
